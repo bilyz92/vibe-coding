@@ -1,5 +1,5 @@
 // One way to change a repo's PROGRESS.md, for everyone who writes it (quota.mjs: owed Codex reviews; the
-// phong-ky-su scripts: stage reports and lessons): under a lock (a directory, made atomically), written to a temp file
+// other scripts that write PROGRESS.md): under a lock (a directory, made atomically), written to a temp file
 // and renamed into place, so writers side by side lose nothing. A lock whose owner died, or older than 30 s, is
 // broken instead of blocking every later write. Node stdlib only.
 import fs from 'node:fs';

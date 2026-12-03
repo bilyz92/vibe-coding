@@ -31,7 +31,7 @@ export function addPending(repoDir, { skill, scope, branch, reason, at = new Dat
   const id = `CR-${stamp(at)}-${Math.random().toString(36).slice(2, 5).padEnd(3, '0')}`;
   const clean = (s) => String(s ?? '').replace(/[·\n]/g, ' ').trim() || '-';
   const line = `- [ ] ${id} · ${clean(skill)} · ${clean(scope)} · nhánh ${clean(branch)} · ${at.toISOString().slice(0, 16).replace('T', ' ')} UTC · ${clean(reason)}`;
-  editProgress(repoDir, (doc) => {   // (the lock shared with phong-ky-su's reports and lessons)
+  editProgress(repoDir, (doc) => {   // (the lock shared with other PROGRESS.md writers)
     let text = doc;
     if (!text.includes(`\n${HEADING}\n`) && !text.startsWith(`${HEADING}\n`)) text = `${text.replace(/\s*$/, '\n')}\n${HEADING}\n\n`;
     const lines = text.split('\n'), h = lines.indexOf(HEADING);
@@ -60,7 +60,7 @@ export function markDone(repoDir, id) {
   return hit;
 }
 
-/** The Codex account to use now: what My Office wrote in ~/.codex-now (one with room left), unless CODEX_HOME is set or
+/** The Codex account to use now: what an account switcher wrote in ~/.codex-now (one with room left), unless CODEX_HOME is set or
     that folder has no sign-in -> a folder, or null (Codex's own default). */
 export function activeCodexHome({ env = process.env, homeDir = os.homedir() } = {}) {
   if (env.CODEX_HOME) return null;
@@ -72,11 +72,11 @@ export function activeCodexHome({ env = process.env, homeDir = os.homedir() } = 
   } catch { return null; }
 }
 
-/** The home a new session runs in and keeps: an explicit CODEX_HOME, else the account My Office chose, else null. */
+/** The home a new session runs in and keeps: an explicit CODEX_HOME, else the account named in ~/.codex-now, else null. */
 export const sessionCodexHome = ({ env = process.env, homeDir = os.homedir() } = {}) => env.CODEX_HOME || activeCodexHome({ env: {}, homeDir });
 
 /** The home a quota probe uses on each try: the CODEX_HOME given when the command started (never overridden), else the
-    account My Office chooses now, else null (the caller unsets CODEX_HOME: Codex's default). */
+    account named in ~/.codex-now, else null (the caller unsets CODEX_HOME: Codex's default). */
 export const quotaCodexHome = (explicit, { homeDir = os.homedir() } = {}) => explicit || activeCodexHome({ env: {}, homeDir });
 
 /** Asks Codex for a one-word answer -> { status: 'ok' | 'quota' | 'error', detail, retry_after_seconds }.

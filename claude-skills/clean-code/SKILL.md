@@ -11,7 +11,7 @@ Nâng code từ "chạy được" lên "sản phẩm bảo trì được". KHÔN
 
 ## When to Use
 
-- **TỰ ĐỘNG khi ship code (Claude hoặc Codex):** trước mỗi commit code, tự áp lens này lên diff và **chủ động đề xuất** chỗ nên dọn (tên/hàm/trùng lặp/pattern). Có PreToolUse hook nhắc ở `git commit`. Bỏ qua nếu commit chỉ là docs/config.
+- **TỰ ĐỘNG khi ship code (Claude hoặc Codex):** trước mỗi commit code, tự áp lens này lên diff và **chủ động đề xuất** chỗ nên dọn (tên/hàm/trùng lặp/pattern). (Có thể gắn thêm PreToolUse hook nhắc ở `git commit`; bộ này không kèm hook.) Bỏ qua nếu commit chỉ là docs/config.
 - Viết/refactor một module đủ lớn để chất lượng quan trọng.
 - Review chất lượng (dễ đọc/bảo trì), khác [[code-review]] (tìm bug).
 - Thấy code lặp/rối/khó test → cân nhắc pattern.

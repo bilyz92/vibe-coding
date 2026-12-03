@@ -5,7 +5,7 @@ description: Quy trình DUYỆT UI/UX cho một màn hình/component trước kh
 
 # UI/UX Review — cổng duyệt giao diện
 
-Duyệt một thay đổi UI đi qua đủ các lens, kết luận bằng bằng chứng thật (không chỉ đọc code). Gom các lens sẵn có ([[baseline-ui]], [[fixing-accessibility]], [[fixing-metadata]]) + kỷ luật verification của HRM. Sinh thiết kế mới thì dùng [[ui-ux-pro-max]] trước, rồi duyệt bằng skill này.
+Duyệt một thay đổi UI đi qua đủ các lens, kết luận bằng bằng chứng thật (không chỉ đọc code). Gom các lens sẵn có ([[baseline-ui]], [[fixing-accessibility]], [[fixing-metadata]]) + kỷ luật verification của project. Sinh thiết kế mới thì dùng [[ui-ux-pro-max]] trước, rồi duyệt bằng skill này.
 
 ## When to Use
 
@@ -20,7 +20,7 @@ Chỉ cần dọn nhanh 1 file → gọi thẳng `/baseline-ui <file>`. Đây l�
 2. **Deslop baseline** → áp [[baseline-ui]]: spacing/hierarchy/typography/layout, `cn`/CVA, dùng `components/ui` sẵn có. Verify: liệt kê vi phạm + cách sửa.
 3. **Accessibility** → áp [[fixing-accessibility]]: keyboard/focus, aria-label cho icon-button, contrast, lỗi form đặt cạnh field, dialog focus-trap. Verify: tab thử được qua các control.
 4. **Trạng thái đầy đủ** → loading (skeleton có cấu trúc), empty (một hành động kế tiếp rõ ràng), error (cạnh nơi hành động), disabled/pending. Verify: xem được cả 3-4 trạng thái, không chỉ happy path.
-5. **Responsive & dày dữ liệu** → mobile↔desktop; `h-dvh` (không `h-screen`); bảng/hàng dài có `overflow`/`truncate`/`line-clamp`; `tabular-nums` cho số (bảng công/KPI). Verify: thu hẹp cửa sổ không vỡ layout.
+5. **Responsive & dày dữ liệu** → mobile↔desktop; `h-dvh` (không `h-screen`); bảng/hàng dài có `overflow`/`truncate`/`line-clamp`; `tabular-nums` cho số (bảng số liệu). Verify: thu hẹp cửa sổ không vỡ layout.
 6. **Nhất quán design-system** → dùng token màu/theme + primitive sẵn có; không tự chế primitive; ≤1 màu nhấn/view; shadow/gradient theo baseline. Verify: không có màu/spacing "lạc" khỏi hệ.
 7. **Metadata (nếu là page mới)** → áp [[fixing-metadata]]: title/description/canonical/OG. Verify: tab trình duyệt + share preview đúng.
 8. **Kết luận có phân mức** → xuất finding chia **MUST-fix / SHOULD / nice**, mỗi cái kèm vị trí (file:dòng) + cách sửa cụ thể. Cần review đối kháng sâu → [[codex-impl-review]].
@@ -33,7 +33,7 @@ Chỉ cần dọn nhanh 1 file → gọi thẳng `/baseline-ui <file>`. Đây l�
 | "Happy path chạy ok là xong" | Loading/empty/error mới là chỗ UX hay hỏng; phải xem đủ trạng thái. |
 | "A11y để sau" | Form/dialog thiếu keyboard/focus là lỗi chặn người dùng thật, không phải "nice-to-have". |
 | "Tự viết component cho nhanh" | Lệch design-system; dùng `components/ui` sẵn có trước. |
-| "Mobile tính sau" | HRM dùng trên nhiều thiết bị; bảng dày vỡ mobile là lỗi thấy ngay. |
+| "Mobile tính sau" | App thường được dùng trên nhiều thiết bị; bảng dày vỡ mobile là lỗi thấy ngay. |
 
 ## Red Flags — dừng lại
 

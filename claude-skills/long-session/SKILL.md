@@ -9,7 +9,7 @@ Session dài hỏng vì log test, git diff, output tool dồn đầy context →
 
 ## 0. Chạy tự động → worktree riêng
 
-Trước khi để agent tự chạy lâu: làm trong git worktree/branch riêng (EnterWorktree hoặc [[using-git-worktrees]]), không làm thẳng trên working tree của user. Xác nhận repo có test chạy được — không có test thì checkpoint vô nghĩa, báo user trước khi bắt đầu.
+Trước khi để agent tự chạy lâu: làm trong git worktree/branch riêng (EnterWorktree, hoặc skill `using-git-worktrees` của plugin superpowers), không làm thẳng trên working tree của user. Xác nhận repo có test chạy được — không có test thì checkpoint vô nghĩa, báo user trước khi bắt đầu.
 
 ## When to Use
 

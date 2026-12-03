@@ -5,7 +5,7 @@ description: Kiểm tra an toàn cho Prisma migration TRƯỚC khi merge/deploy 
 
 # Prisma Migration Safety
 
-Rào an toàn cho migration Prisma trên HRM (deploy qua GitLab CI, entrypoint auto `migrate deploy`). Migration chạy tự động khi deploy → một migration destructive = mất dữ liệu prod. Bổ trợ [[safe-deploy]] (skill này lo riêng tầng schema/migration).
+Rào an toàn cho migration Prisma khi deploy tự chạy `migrate deploy` (vd entrypoint của container). Migration chạy tự động khi deploy → một migration destructive = mất dữ liệu prod. Bổ trợ [[safe-deploy]] (skill này lo riêng tầng schema/migration).
 
 ## When to Use
 

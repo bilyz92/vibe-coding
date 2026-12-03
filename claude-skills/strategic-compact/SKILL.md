@@ -29,6 +29,10 @@ Strategic compaction at logical boundaries:
 - **After completing a milestone** — Fresh start for next phase
 - **Before major context shifts** — Clear exploration context before different task
 
+> **Bản trong bộ này chỉ có SKILL.md, không kèm script `suggest-compact.js`.** Script và hook thuộc plugin
+> everything-claude-code (xem `LICENSE-ECC`). Không cài plugin đó thì dùng skill thủ công theo các mốc ở trên;
+> hai mục dưới chỉ áp dụng khi đã có script.
+
 ## How It Works
 
 The `suggest-compact.js` script runs on PreToolUse (Edit/Write) and combines two signals:

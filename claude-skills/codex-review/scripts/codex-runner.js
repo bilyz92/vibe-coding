@@ -1383,7 +1383,7 @@ function cmdStart(argv) {
   const resolvedWorkingDir = state.working_dir || path.resolve(resolvedSessionDir, "..", "..", "..");
   const sessionId = state.session_id || path.basename(resolvedSessionDir);
   const skillName = state.skill_name || "";
-  // the Codex account with room (My Office keeps ~/.codex-now); kept for this session: its thread lives in that folder
+  // the Codex account with room (named in ~/.codex-now); kept for this session: its thread lives in that folder
   const codexHome = sessionCodexHome();   // (explicit CODEX_HOME is pinned as well, so resume finds the thread without it)
   if (codexHome) { process.env.CODEX_HOME = codexHome; updateState(resolvedSessionDir, { codex_home: codexHome }); }
 

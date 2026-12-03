@@ -1,99 +1,52 @@
-# Claude skills / agents / plugins — bộ setup cá nhân
+# Claude Code skills cho lập trình
 
-Repo này version-control toàn bộ cấu hình Claude Code của mình: skills (`*/SKILL.md`),
-agents (`_agents/`), workflow (`_orchestration/`), và manifest plugin (`_bootstrap/`).
+Các skill code mình dùng nhiều nhất, chép từ bộ skill cá nhân, kèm các skill mà chúng gọi tới.
 
-## Cài trên MÁY MỚI
+**Dùng nhiều nhất**
 
-```bash
-# 1. Lấy repo về đúng chỗ Claude đọc
-git clone <REMOTE_URL> ~/.claude/skills
+| Skill | Dùng khi |
+|---|---|
+| `codex-impl-review` | Soát thay đổi chưa commit với Codex trước khi commit |
+| `codex-commit-review` | Soát các commit trước khi push |
+| `codex-plan-review` | Phản biện kế hoạch trước khi code |
+| `codex-pr-review` | Soát PR/MR trước khi merge |
+| `codex-security-review` | Soát bảo mật (OWASP Top 10, CWE) |
+| `codex-think-about` | Tranh luận một câu hỏi kỹ thuật với Codex |
+| `codex-codebase-review` | Soát cả codebase lớn theo từng module |
+| `codex-pair-dev` | Làm một task code từ đầu tới commit cùng Codex |
+| `safe-deploy` | Deploy production an toàn, kiểm tra sau deploy |
+| `prisma-migration-safety` | Kiểm migration Prisma trước khi merge/deploy |
+| `ui-ux-review` | Duyệt UI/UX trên app thật trước khi merge |
+| `long-session` | Giữ phiên làm việc dài không trôi ngữ cảnh |
+| `ponytail-debt` | Liệt kê các chỗ làm tạm (`shortcut:`) còn nợ |
 
-# 2. Cài agents + plugin còn thiếu (idempotent — chạy lại vô hại)
-bash ~/.claude/skills/_bootstrap/install.sh
+**Được các skill trên gọi tới**
 
-# 3. Restart Claude Code để nạp plugin/agent mới
-```
+| Skill | Gọi từ |
+|---|---|
+| `dev-workflow`, `clean-code` | `codex-pair-dev`, `long-session` |
+| `strategic-compact` | `long-session` |
+| `baseline-ui`, `fixing-accessibility`, `fixing-metadata`, `ui-ux-pro-max` | `ui-ux-review` |
+| `nextjs-server-action-security` | `clean-code` |
+| `vibesec` | `nextjs-server-action-security` |
 
-Nếu `~/.claude/settings.json` cũng được đồng bộ → có **SessionStart hook** tự chạy
-`install.sh` khi phát hiện thiếu agent, nên bước 2 thường tự động.
+`codex-review/` là phần chạy chung cho các skill `codex-*`, không phải skill riêng.
 
-**Kiểm tra máy đã ĐỦ chưa:**
-```bash
-bash ~/.claude/skills/_bootstrap/doctor.sh   # PASS/WARN/FAIL từng mục; exit 1 nếu thiếu thứ bắt buộc
-```
-Doctor soát: repo đồng bộ master · agents khớp bản repo (bắt cả trường hợp agent lỗi thời do install.sh
-không ghi đè) · plugin theo manifest · browser-use · Codex CLI + đã `codex login` chưa. FAIL → chạy `install.sh`.
+Một số chỗ nhắc tới skill ngoài bộ này: `code-review`, `simplify` (có sẵn trong Claude Code),
+`karpathy-guidelines` (plugin andrej-karpathy-skills), `using-git-worktrees` (plugin superpowers).
+Thiếu chúng thì skill vẫn chạy, chỉ bỏ qua bước đó.
 
-**Prerequisites:** `git` + SSH key đã add GitLab (URL là `git@`), Claude Code (`claude` CLI),
-`node`+`npm` (merge hook + cài Codex CLI).
+## Cài
 
-`install.sh` tự cài các CLI tuỳ chọn nếu thiếu (idempotent, không đè):
-- **browser-use** (headless cho polish UI) qua pipx/pip — cần **Python ≥ 3.11**; thiếu Python phù hợp thì bỏ qua.
-- **Codex CLI** (`@openai/codex`, cho `/codex-*`) qua npm — ⚠️ cài binary CHƯA đủ, phải chạy **`codex login`** một lần
-  trên mỗi máy (auth là bí mật per-máy, KHÔNG sync qua git được).
-
-## ⚠️ CẬP NHẬT agent trên máy ĐÃ CÀI
-
-`install.sh`/`sync.sh` **chỉ copy agent khi CÒN THIẾU, KHÔNG ghi đè**. Nên khi `_agents/*.md`
-được nâng cấp và push, máy đã có bản cũ sẽ **không** tự cập nhật qua `git pull`. Phải copy tay:
-
-```bash
-git -C ~/.claude/skills pull --ff-only origin master
-cp ~/.claude/skills/_agents/coding.md ~/.claude/agents/coding.md   # BẮT BUỘC, nếu không bản mới vô hiệu
-# restart Claude Code
-```
-
-Kiểm tra đã đúng bản mới: `grep -c reward-hacking ~/.claude/agents/coding.md` (kỳ vọng ≥ 1).
-
-## Với DỰ ÁN ĐÃ CÓ CODE (onboarding codebase)
-
-Sau khi setup máy, với mỗi dự án đang làm dở:
-
-```
-1. Mở Claude Code trong thư mục dự án
-2. Chạy /init            → sinh CLAUDE.md (tài liệu codebase cho Claude)
-3. Rà & bổ sung docs:
-   - Kiểm CLAUDE.md/AGENTS.md phản ánh đúng stack, quy ước, lệnh build/test
-   - Bổ sung doc còn thiếu cho module quan trọng (kiến trúc, quy trình deploy)
-4. (tuỳ) /ui-ux-review, /codex-impl-review để nắm chất lượng hiện trạng
-```
-
-> `/init` chỉ nên chạy 1 lần/dự án (hoặc khi cấu trúc đổi lớn). Đừng chạy đè lên
-> CLAUDE.md đã tinh chỉnh tay — xem lại diff trước khi ghi.
-
-## Thành phần
-
-| Nhóm | Nội dung |
-|------|----------|
-| Workflow | `dev-workflow`, `codex-pair-dev`, `auto-upgrade` |
-| Review Codex | `codex-*` (impl/plan/pr/security/commit/think/parallel/codebase) |
-| UI | `baseline-ui`, `fixing-accessibility`, `fixing-metadata`, `ui-ux-review`, `ui-ux-pro-max` |
-| Bảo mật/Deploy | `vibesec`, `safe-deploy` |
-| Context (từ ECC, MIT) | `context-budget`, `strategic-compact` |
-| Agents | `_agents/coding.md`, `_agents/planner.md` |
-| Orchestration | `_orchestration/big-task.workflow.mjs` |
-| Bootstrap | `_bootstrap/install.sh`, `_bootstrap/plugins.manifest` |
-
-## Version & dùng lại bản cũ
-
-Mỗi vòng `/auto-upgrade` tạo một branch snapshot `auto-upgrade/v<N>` (số ở `auto-upgrade/VERSION`).
-Master = bản mới nhất đang dùng; các branch version = điểm khôi phục cố định.
+Chép từng skill vào thư mục skill của Claude Code. Lệnh này chỉ thêm hoặc ghi đè các skill trong bộ,
+không đụng tới skill khác đã có trên máy:
 
 ```bash
-git -C ~/.claude/skills branch -a | grep auto-upgrade/v   # liệt kê các version
-git -C ~/.claude/skills checkout auto-upgrade/v3          # DÙNG lại version 3 (rồi restart Claude)
-git -C ~/.claude/skills checkout master                  # về bản mới nhất
+mkdir -p ~/.claude/skills
+cp -r claude-skills/*/ ~/.claude/skills/
 ```
 
-## Rollback nhanh (không đổi version)
+Đã cài bản cũ của repo này (có cả skill marketing, phòng ban, `_bootstrap`…)? Các skill đó không tự mất;
+xoá tay những thư mục không còn trong `claude-skills/` nếu không dùng nữa.
 
-```bash
-git -C ~/.claude/skills log --oneline      # xem lịch sử
-git -C ~/.claude/skills reset --hard <hash> # về mốc trước
-```
-
-## Cập nhật khi thêm plugin mới
-
-Thêm dòng vào `_bootstrap/plugins.manifest` (`<marketplace_source> | <plugin@marketplace>`),
-commit, push. Máy khác chạy `install.sh` sẽ tự cài.
+Các skill `codex-*` cần [Codex CLI](https://github.com/openai/codex) đã đăng nhập (`codex login`) và Node.js.

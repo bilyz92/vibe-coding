@@ -1,6 +1,6 @@
 # Design Patterns — tra khi bước 7 cần (chỉ nạp khi có mùi thật)
 
-Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên tắc: pattern là *phản ứng* với trùng lặp/biến thể ĐANG tồn tại, không áp phòng xa. Ngữ cảnh: Next.js + TS + Prisma (HRM).
+Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên tắc: pattern là *phản ứng* với trùng lặp/biến thể ĐANG tồn tại, không áp phòng xa. Ngữ cảnh: Next.js + TS + Prisma (project).
 
 ## Behavioral (hành vi) — hay gặp nhất
 
@@ -11,7 +11,7 @@ Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên t
 
 **Observer / Pub-Sub** — phát sự kiện, nhiều nơi nghe.
 - Mùi: sau một hành động phải gọi tay nhiều việc rời rạc (thông báo, audit, recompute).
-- Dùng: HRM đã có (SSE notification bus). Thêm subscriber, đừng nhồi vào chỗ gọi.
+- Dùng: project thường đã có (SSE notification bus). Thêm subscriber, đừng nhồi vào chỗ gọi.
 - KHÔNG: chỉ 1 người nghe, gọi trực tiếp rõ hơn.
 
 **Command** — đóng gói một thao tác + dữ liệu của nó.
@@ -22,12 +22,12 @@ Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên t
 
 **Adapter** — bọc API ngoài về interface của mình.
 - Mùi: gọi thẳng SDK/DB lạ khắp nơi; đổi nhà cung cấp là sửa loạn.
-- Dùng: máy chấm công SQL Server (WiseEyeOn), webhook TopCV, gửi mail. Bọc 1 lớp adapter, phần còn lại phụ thuộc interface mình.
+- Dùng: đọc dữ liệu từ hệ thống bên ngoài (DB của đối tác), webhook từ dịch vụ ngoài, gửi mail. Bọc 1 lớp adapter, phần còn lại phụ thuộc interface mình.
 - KHÔNG: gọi 1 chỗ duy nhất, đơn giản → khỏi bọc.
 
 **Facade** — một cửa đơn giản che hệ con phức tạp.
 - Mùi: một use-case phải phối hợp nhiều module lằng nhằng, lặp ở nhiều caller.
-- Dùng: module `attendance` (compute + recompute + shift) phơi 1 hàm cao cấp cho action gọi.
+- Dùng: một module nghiệp vụ nhiều bước (tính + tính lại + cấu hình) phơi 1 hàm cao cấp cho action gọi.
 
 **Repository** — tách truy cập dữ liệu khỏi logic.
 - Mùi: câu Prisma rải khắp component/action, khó test, khó đổi.
@@ -38,22 +38,22 @@ Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên t
 
 **Factory** — tập trung logic tạo khi việc tạo có biến thể.
 - Mùi: cùng kiểu `switch` để `new`/dựng object theo loại ở nhiều nơi.
-- Dùng: tạo đối tượng "đơn từ" theo type (LATE/EARLY_LEAVE/ATTENDANCE_FIX) nếu việc dựng khác nhau và lặp.
+- Dùng: tạo đối tượng theo `type` (vd các loại yêu cầu khác nhau) nếu việc dựng khác nhau và lặp.
 - KHÔNG: tạo thẳng 1-2 chỗ.
 
 **Singleton** — một thể hiện dùng chung.
-- Dùng: Prisma client (HRM ĐÃ làm — 1 instance tránh cạn connection). Hiếm khi cần thêm cái mới.
+- Dùng: Prisma client (project thường đã có — 1 instance tránh cạn connection). Hiếm khi cần thêm cái mới.
 - KHÔNG: lạm dụng làm global state ẩn → khó test.
 
 **Builder** — dựng object/ăn query phức tạp từng bước.
 - Mùi: hàm nhận rất nhiều tham số optional; dựng `where` Prisma dài theo điều kiện.
-- Dùng: build filter báo cáo công/KPI nhiều tiêu chí.
+- Dùng: build filter báo cáo nhiều tiêu chí.
 
 ## React/Next đặc thù
 
 - **Custom hook** = tách logic stateful tái dùng khỏi component (mùi: cùng `useEffect`/state lặp ở nhiều component).
 - **Server Action = Command**: mỗi action một mutation, tự validate + auth (xem [[nextjs-server-action-security]]).
-- **Service layer**: logic nghiệp vụ ở module thuần (`src/modules/*`), action/route chỉ điều phối — dễ test (HRM đã theo hướng này).
+- **Service layer**: logic nghiệp vụ ở module thuần (`src/modules/*`), action/route chỉ điều phối — dễ test (project đã theo hướng này).
 
 ## Tự vấn trước khi thêm pattern
 

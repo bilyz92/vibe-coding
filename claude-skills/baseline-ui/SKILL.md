@@ -1,23 +1,23 @@
 ---
 name: baseline-ui
-description: Nhanh chóng "deslop" code UI — sửa spacing, hierarchy, typography, và các lỗi layout nhỏ. Dùng khi giao diện cần dọn/polish nhanh, đặc biệt UI do AI sinh ra. Đã chỉnh stack cho HRM (Tailwind v4 + shadcn/Radix + cn/CVA, không dùng JS animation lib).
+description: Nhanh chóng "deslop" code UI — sửa spacing, hierarchy, typography, và các lỗi layout nhỏ. Dùng khi giao diện cần dọn/polish nhanh, đặc biệt UI do AI sinh ra. Đã chỉnh stack cho project (Tailwind v4 + shadcn/Radix + cn/CVA, không dùng JS animation lib).
 ---
 
 # Baseline UI
 
-Áp một baseline UI có chủ kiến để chống "slop" giao diện AI sinh ra. (Nguồn: ibelick/ui-skills, đã chỉnh stack cho HRM.)
+Áp một baseline UI có chủ kiến để chống "slop" giao diện AI sinh ra. (Nguồn: ibelick/ui-skills, đã chỉnh stack cho project.)
 
 ## How to use
 
 - `/baseline-ui` — áp các ràng buộc dưới đây cho mọi việc UI trong hội thoại.
 - `/baseline-ui <file>` — review file theo các ràng buộc, xuất: vi phạm (trích đúng dòng) + vì sao (1 câu) + cách sửa cụ thể (code).
 
-## Stack (HRM)
+## Stack (project)
 
 - MUST dùng Tailwind CSS mặc định trừ khi đã có custom hoặc được yêu cầu rõ.
 - MUST dùng util `cn` (`clsx` + `tailwind-merge`) cho class logic.
 - SHOULD dùng `class-variance-authority` (CVA) cho biến thể component (đúng pattern shadcn hiện có).
-- HRM KHÔNG dùng JS animation lib (không có motion/react, tw-animate-css). Cần animation → dùng CSS/Tailwind transition; tuân mục Animation bên dưới.
+- Project KHÔNG dùng JS animation lib (không có motion/react, tw-animate-css). Cần animation → dùng CSS/Tailwind transition; tuân mục Animation bên dưới.
 
 ## Components
 
@@ -49,7 +49,7 @@ description: Nhanh chóng "deslop" code UI — sửa spacing, hierarchy, typogra
 ## Typography
 
 - MUST dùng `text-balance` cho heading, `text-pretty` cho body/đoạn văn.
-- MUST dùng `tabular-nums` cho dữ liệu số (bảng công/KPI...).
+- MUST dùng `tabular-nums` cho dữ liệu số (bảng số liệu, báo cáo...).
 - SHOULD dùng `truncate` / `line-clamp` cho UI dày.
 - NEVER đổi `letter-spacing` (`tracking-*`) trừ khi được yêu cầu.
 

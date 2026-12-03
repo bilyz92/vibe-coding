@@ -5,7 +5,7 @@ description: Review an toàn cho Next.js Server Action — mỗi action tự ki�
 
 # Next.js Server Action Security
 
-Rào an toàn cho Server Action (`"use server"`). Trên HRM, actions.ts chứa nhiều mutation (đơn từ, chấm công, KPI...) — mỗi action là một **endpoint POST public**: ai cũng gọi được nếu không tự bảo vệ. Bổ trợ [[vibesec]] (skill này soi riêng tầng server action).
+Rào an toàn cho Server Action (`"use server"`). Một file actions.ts thường chứa nhiều mutation — mỗi action là một **endpoint POST public**: ai cũng gọi được nếu không tự bảo vệ. Bổ trợ [[vibesec]] (skill này soi riêng tầng server action).
 
 ## When to Use
 
@@ -19,12 +19,12 @@ Server Action = **API public, coi như thù địch**. UI ẩn nút / check ở 
 
 ## Process (mỗi bước có cách verify)
 
-1. **Auth trong từng action** → mỗi action tự xác thực người dùng (vd `getCurrentEmployee`/`requireUser`), không dựa việc "page đã bảo vệ". Verify: dòng đầu action có check danh tính, thiếu → chặn.
-2. **Authz đúng đối tượng** → kiểm quyền trên TÀI NGUYÊN cụ thể (user này được sửa bản ghi này không?), không chỉ "đã đăng nhập". HRM: dùng `canActOnEmployee`/`getLiveRole`/scope. Verify: có kiểm quyền theo resource, không chỉ role chung.
+1. **Auth trong từng action** → mỗi action tự xác thực người dùng (vd `requireUser()`), không dựa việc "page đã bảo vệ". Verify: dòng đầu action có check danh tính, thiếu → chặn.
+2. **Authz đúng đối tượng** → kiểm quyền trên TÀI NGUYÊN cụ thể (user này được sửa bản ghi này không?), không chỉ "đã đăng nhập" (vd `authorizeResource(user, record)`). Verify: có kiểm quyền theo resource, không chỉ role chung.
 3. **Validate mọi input bằng Zod** → parse toàn bộ field từ FormData/tham số bằng schema; từ chối nếu fail. Client validation chỉ là UX. Verify: có `schema.safeParse`, không đọc thẳng `formData.get` rồi dùng.
 4. **Không tin ID từ client** → id bản ghi nhận từ client phải kiểm chủ sở hữu/scope trước khi thao tác. Verify: query có ràng buộc `where` theo quyền, không `update({ where: { id } })` trần.
 5. **Chỉ trả về dữ liệu cần** → không leak field nhạy cảm trong giá trị trả về của action. Verify: `select` field cụ thể, không trả nguyên bản ghi.
-6. **Audit thao tác ghi** → mutation quan trọng ghi `audit(...)` (HRM có sẵn). Verify: có dấu vết ai làm gì.
+6. **Audit thao tác ghi** → mutation quan trọng ghi `audit(...)` (nếu project có). Verify: có dấu vết ai làm gì.
 
 ## Rationalizations — các cớ cần phản bác
 
