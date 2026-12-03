@@ -49,4 +49,17 @@ cp -r claude-skills/*/ ~/.claude/skills/
 Đã cài bản cũ của repo này (có cả skill marketing, phòng ban, `_bootstrap`…)? Các skill đó không tự mất;
 xoá tay những thư mục không còn trong `claude-skills/` nếu không dùng nữa.
 
+## Khi đồng bộ từ bộ skill gốc
+
+Bản này khác bản gốc ở vài chỗ. Chép đè từ bản gốc thì phải làm lại:
+
+- Bỏ tên dự án, khách hàng, hệ thống nội bộ; ví dụ nghiệp vụ đổi sang ví dụ chung.
+- Stack riêng (Tailwind/shadcn/Radix, Prisma, SSE) ghi là mặc định hoặc ví dụ, không phải luật.
+- `ui-ux-pro-max`: lệnh `search.py` dùng đường dẫn `~/.claude/skills/ui-ux-pro-max/scripts/`.
+- `codex-review/tests/progress-lock.test.mjs`: chỉ giữ 2 test không cần skill ngoài bộ.
+- `strategic-compact`, `clean-code`: ghi rõ không kèm hook.
+- Comment trong `codex-review/scripts/` không nhắc hệ thống nội bộ; `ponytail-debt/NOTICE` dòng 1.
+
+Soát lại trước khi đẩy: grep tên dự án, tên công ty, tên máy chủ và đường dẫn nội bộ trong `claude-skills`.
+
 Các skill `codex-*` cần [Codex CLI](https://github.com/openai/codex) đã đăng nhập (`codex login`) và Node.js.

@@ -1,6 +1,6 @@
 # Design Patterns — tra khi bước 7 cần (chỉ nạp khi có mùi thật)
 
-Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên tắc: pattern là *phản ứng* với trùng lặp/biến thể ĐANG tồn tại, không áp phòng xa. Ngữ cảnh: Next.js + TS + Prisma (project).
+Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên tắc: pattern là *phản ứng* với trùng lặp/biến thể ĐANG tồn tại, không áp phòng xa. Ví dụ lấy từ một app Next.js + TS + Prisma; áp theo stack của project.
 
 ## Behavioral (hành vi) — hay gặp nhất
 
@@ -11,7 +11,7 @@ Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên t
 
 **Observer / Pub-Sub** — phát sự kiện, nhiều nơi nghe.
 - Mùi: sau một hành động phải gọi tay nhiều việc rời rạc (thông báo, audit, recompute).
-- Dùng: project thường đã có (SSE notification bus). Thêm subscriber, đừng nhồi vào chỗ gọi.
+- Dùng: khi project có event/notification bus (vd SSE). Thêm subscriber, đừng nhồi vào chỗ gọi.
 - KHÔNG: chỉ 1 người nghe, gọi trực tiếp rõ hơn.
 
 **Command** — đóng gói một thao tác + dữ liệu của nó.
@@ -42,7 +42,7 @@ Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên t
 - KHÔNG: tạo thẳng 1-2 chỗ.
 
 **Singleton** — một thể hiện dùng chung.
-- Dùng: Prisma client (project thường đã có — 1 instance tránh cạn connection). Hiếm khi cần thêm cái mới.
+- Dùng: Prisma client hoặc DB client tương tự (1 instance tránh cạn connection). Hiếm khi cần thêm cái mới.
 - KHÔNG: lạm dụng làm global state ẩn → khó test.
 
 **Builder** — dựng object/ăn query phức tạp từng bước.
@@ -53,7 +53,7 @@ Mỗi pattern: **mùi kích hoạt → pattern → khi KHÔNG dùng**. Nguyên t
 
 - **Custom hook** = tách logic stateful tái dùng khỏi component (mùi: cùng `useEffect`/state lặp ở nhiều component).
 - **Server Action = Command**: mỗi action một mutation, tự validate + auth (xem [[nextjs-server-action-security]]).
-- **Service layer**: logic nghiệp vụ ở module thuần (`src/modules/*`), action/route chỉ điều phối — dễ test (project đã theo hướng này).
+- **Service layer**: logic nghiệp vụ ở module thuần (vd `src/modules/*`), action/route chỉ điều phối — dễ test.
 
 ## Tự vấn trước khi thêm pattern
 

@@ -1,28 +1,28 @@
 ---
 name: baseline-ui
-description: Nhanh chóng "deslop" code UI — sửa spacing, hierarchy, typography, và các lỗi layout nhỏ. Dùng khi giao diện cần dọn/polish nhanh, đặc biệt UI do AI sinh ra. Đã chỉnh stack cho project (Tailwind v4 + shadcn/Radix + cn/CVA, không dùng JS animation lib).
+description: Nhanh chóng "deslop" code UI — sửa spacing, hierarchy, typography, và các lỗi layout nhỏ. Dùng khi giao diện cần dọn/polish nhanh, đặc biệt UI do AI sinh ra. Mặc định giả định stack Tailwind + shadcn/Radix + cn/CVA; project khác stack thì theo stack của project.
 ---
 
 # Baseline UI
 
-Áp một baseline UI có chủ kiến để chống "slop" giao diện AI sinh ra. (Nguồn: ibelick/ui-skills, đã chỉnh stack cho project.)
+Áp một baseline UI có chủ kiến để chống "slop" giao diện AI sinh ra. (Nguồn: ibelick/ui-skills, đã chỉnh cho stack Tailwind + shadcn/Radix.)
 
 ## How to use
 
 - `/baseline-ui` — áp các ràng buộc dưới đây cho mọi việc UI trong hội thoại.
 - `/baseline-ui <file>` — review file theo các ràng buộc, xuất: vi phạm (trích đúng dòng) + vì sao (1 câu) + cách sửa cụ thể (code).
 
-## Stack (project)
+## Stack (mặc định — project dùng stack khác thì theo project)
 
 - MUST dùng Tailwind CSS mặc định trừ khi đã có custom hoặc được yêu cầu rõ.
 - MUST dùng util `cn` (`clsx` + `tailwind-merge`) cho class logic.
-- SHOULD dùng `class-variance-authority` (CVA) cho biến thể component (đúng pattern shadcn hiện có).
-- Project KHÔNG dùng JS animation lib (không có motion/react, tw-animate-css). Cần animation → dùng CSS/Tailwind transition; tuân mục Animation bên dưới.
+- SHOULD dùng `class-variance-authority` (CVA) cho biến thể component (nếu project dùng shadcn).
+- Nếu project chưa có JS animation lib (motion/react, tw-animate-css…) thì đừng thêm: dùng CSS/Tailwind transition; tuân mục Animation bên dưới.
 
 ## Components
 
-- MUST dùng primitive có sẵn của dự án TRƯỚC (`src/components/ui/*` — shadcn trên Radix).
-- MUST dùng primitive accessible cho mọi thứ có keyboard/focus (dự án dùng **Radix**).
+- MUST dùng primitive có sẵn của dự án TRƯỚC (vd `src/components/ui/*` nếu dùng shadcn).
+- MUST dùng primitive accessible cho mọi thứ có keyboard/focus (vd Radix nếu dự án dùng).
 - NEVER trộn nhiều hệ primitive trong cùng một bề mặt tương tác.
 - MUST thêm `aria-label` cho button chỉ có icon.
 - NEVER tự dựng lại keyboard/focus bằng tay trừ khi được yêu cầu rõ.

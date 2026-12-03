@@ -5,7 +5,7 @@ description: Quy trình DUYỆT UI/UX cho một màn hình/component trước kh
 
 # UI/UX Review — cổng duyệt giao diện
 
-Duyệt một thay đổi UI đi qua đủ các lens, kết luận bằng bằng chứng thật (không chỉ đọc code). Gom các lens sẵn có ([[baseline-ui]], [[fixing-accessibility]], [[fixing-metadata]]) + kỷ luật verification của project. Sinh thiết kế mới thì dùng [[ui-ux-pro-max]] trước, rồi duyệt bằng skill này.
+Duyệt một thay đổi UI đi qua đủ các lens, kết luận bằng bằng chứng thật (không chỉ đọc code). Gom các lens sẵn có ([[baseline-ui]], [[fixing-accessibility]], [[fixing-metadata]]) + kỷ luật verification của project (theo CLAUDE.md của repo nếu có). Sinh thiết kế mới thì dùng [[ui-ux-pro-max]] trước, rồi duyệt bằng skill này.
 
 ## When to Use
 
@@ -17,10 +17,10 @@ Chỉ cần dọn nhanh 1 file → gọi thẳng `/baseline-ui <file>`. Đây l�
 ## Process (mỗi bước có cách verify)
 
 1. **Xác định phạm vi + chạy THẬT** → liệt kê màn hình/component đổi; mở app xem tận mắt (browser/screenshot), không chỉ đọc code. Verify: có ảnh/nhìn thấy trạng thái thật.
-2. **Deslop baseline** → áp [[baseline-ui]]: spacing/hierarchy/typography/layout, `cn`/CVA, dùng `components/ui` sẵn có. Verify: liệt kê vi phạm + cách sửa.
+2. **Deslop baseline** → áp [[baseline-ui]]: spacing/hierarchy/typography/layout, dùng component/utility sẵn có của project (vd `cn`/CVA, `components/ui` nếu dùng shadcn). Verify: liệt kê vi phạm + cách sửa.
 3. **Accessibility** → áp [[fixing-accessibility]]: keyboard/focus, aria-label cho icon-button, contrast, lỗi form đặt cạnh field, dialog focus-trap. Verify: tab thử được qua các control.
 4. **Trạng thái đầy đủ** → loading (skeleton có cấu trúc), empty (một hành động kế tiếp rõ ràng), error (cạnh nơi hành động), disabled/pending. Verify: xem được cả 3-4 trạng thái, không chỉ happy path.
-5. **Responsive & dày dữ liệu** → mobile↔desktop; `h-dvh` (không `h-screen`); bảng/hàng dài có `overflow`/`truncate`/`line-clamp`; `tabular-nums` cho số (bảng số liệu). Verify: thu hẹp cửa sổ không vỡ layout.
+5. **Responsive & dày dữ liệu** → mobile↔desktop; chiều cao màn hình tính cả thanh trình duyệt mobile (vd Tailwind `h-dvh` thay `h-screen`); bảng/hàng dài có xử lý tràn (vd `overflow`/`truncate`/`line-clamp`); số căn cột (vd `tabular-nums`) (bảng số liệu). Verify: thu hẹp cửa sổ không vỡ layout.
 6. **Nhất quán design-system** → dùng token màu/theme + primitive sẵn có; không tự chế primitive; ≤1 màu nhấn/view; shadow/gradient theo baseline. Verify: không có màu/spacing "lạc" khỏi hệ.
 7. **Metadata (nếu là page mới)** → áp [[fixing-metadata]]: title/description/canonical/OG. Verify: tab trình duyệt + share preview đúng.
 8. **Kết luận có phân mức** → xuất finding chia **MUST-fix / SHOULD / nice**, mỗi cái kèm vị trí (file:dòng) + cách sửa cụ thể. Cần review đối kháng sâu → [[codex-impl-review]].
@@ -32,7 +32,7 @@ Chỉ cần dọn nhanh 1 file → gọi thẳng `/baseline-ui <file>`. Đây l�
 | "Đọc code là đủ, khỏi chạy" | UI phải NHÌN mới thấy vỡ; nhiều lỗi (overflow, contrast, empty state) không lộ khi đọc code. |
 | "Happy path chạy ok là xong" | Loading/empty/error mới là chỗ UX hay hỏng; phải xem đủ trạng thái. |
 | "A11y để sau" | Form/dialog thiếu keyboard/focus là lỗi chặn người dùng thật, không phải "nice-to-have". |
-| "Tự viết component cho nhanh" | Lệch design-system; dùng `components/ui` sẵn có trước. |
+| "Tự viết component cho nhanh" | Lệch design-system; dùng component sẵn có của project trước (vd `components/ui`). |
 | "Mobile tính sau" | App thường được dùng trên nhiều thiết bị; bảng dày vỡ mobile là lỗi thấy ngay. |
 
 ## Red Flags — dừng lại
@@ -49,7 +49,7 @@ Chỉ cần dọn nhanh 1 file → gọi thẳng `/baseline-ui <file>`. Đây l�
 - [ ] Deslop baseline ([[baseline-ui]]) — có danh sách vi phạm + sửa.
 - [ ] Accessibility ([[fixing-accessibility]]) — tab/keyboard/focus/contrast ok.
 - [ ] Đủ trạng thái: loading / empty (có next action) / error (cạnh hành động).
-- [ ] Responsive: mobile↔desktop không vỡ; `h-dvh`; overflow/truncate; `tabular-nums`.
+- [ ] Responsive: mobile↔desktop không vỡ; chiều cao màn hình mobile; xử lý tràn; số căn cột.
 - [ ] Nhất quán design-system: token màu, primitive sẵn có, ≤1 màu nhấn/view.
 - [ ] (Page mới) Metadata đúng ([[fixing-metadata]]).
 - [ ] Finding chia MUST/SHOULD/nice, kèm vị trí + cách sửa.
